@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to the Intranet</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Proxima+Nova:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: transparent;
+        }
+
+        body {
+            font-family: 'Proxima Nova', sans-serif;
+            width: 100%;
+            height: 100%;
+        }
+
+        .intro-container {
+            width: 100%;
+            height: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .intro-container.hidden {
+            display: none;
+            pointer-events: none;
+        }
+
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://lh3.googleusercontent.com/d/1t2615mvKYg3jXDX0rtkt8AedBJPTjC0R=s1000');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 1;
+            animation: fadeOutBackground 1s ease-in-out 3s forwards;
+        }
+
+        @keyframes fadeOutBackground {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .text-container {
+            position: absolute;
+            z-index: 2;
+            text-align: center;
+            animation: fadeOutText 0.5s ease-in-out 2.5s forwards;
+        }
+
+        @keyframes fadeOutText {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+
+        .welcome-text {
+            font-family: 'Proxima Nova', sans-serif;
+            font-weight: 700;
+            font-size: clamp(48px, 10vw, 96px);
+            color: #FF671D;
+            margin: 0;
+            line-height: 1;
+        }
+
+        .subtitle-text {
+            font-family: 'Proxima Nova', sans-serif;
+            font-weight: 400;
+            font-size: clamp(24px, 5vw, 48px);
+            color: white;
+            margin: 20px 0 0 0;
+            line-height: 1;
+        }
+
+        .rectangle-1 {
+            position: fixed;
+            width: 33.33%;
+            height: 100%;
+            background-color: #FF671D;
+            z-index: 3;
+            top: 0;
+            animation: slideRight1 2.5s ease-in-out 1.5s forwards;
+            pointer-events: none;
+        }
+
+        .rectangle-2 {
+            position: fixed;
+            width: 33.33%;
+            height: 100%;
+            background-color: #BF4617;
+            z-index: 3;
+            top: 0;
+            animation: slideRight2 2.5s ease-in-out 1.8s forwards;
+            pointer-events: none;
+        }
+
+        .rectangle-3 {
+            position: fixed;
+            width: 33.33%;
+            height: 100%;
+            background-color: #A23912;
+            z-index: 3;
+            top: 0;
+            animation: slideRight3 2.5s ease-in-out 2.1s forwards;
+            pointer-events: none;
+        }
+
+        @keyframes slideRight1 {
+            from {
+                left: -33.33%;
+            }
+            to {
+                left: 100%;
+            }
+        }
+
+        @keyframes slideRight2 {
+            from {
+                left: -66.66%;
+            }
+            to {
+                left: 66.67%;
+            }
+        }
+
+        @keyframes slideRight3 {
+            from {
+                left: -100%;
+            }
+            to {
+                left: 33.34%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="intro-container" id="introContainer">
+        <div class="background-image"></div>
+        <div class="text-container">
+            <h1 class="welcome-text">Welcome</h1>
+            <p class="subtitle-text">to the intranet</p>
+        </div>
+        <div class="rectangle-1"></div>
+        <div class="rectangle-2"></div>
+        <div class="rectangle-3"></div>
+    </div>
+
+    <script>
+        setTimeout(() => {
+            document.getElementById('introContainer').classList.add('hidden');
+        }, 4000);
+    </script>
+</body>
+</html>
